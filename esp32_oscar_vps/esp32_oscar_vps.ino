@@ -62,13 +62,13 @@ inline void disableLMP(uint8_t en_pin) { digitalWrite(en_pin, HIGH); }
 bool configureLMP(uint8_t en_pin) {
     enableLMP(en_pin);
     delay(10);
-    Wire.beginTransmission(0x28);
+    Wire.beginTransmission(0x48);
     Wire.write(0x10); Wire.write(0x00);
     uint8_t e1 = Wire.endTransmission();
-    Wire.beginTransmission(0x28);
+    Wire.beginTransmission(0x48);
     Wire.write(0x11); Wire.write(0x00);
     uint8_t e2 = Wire.endTransmission();
-    Wire.beginTransmission(0x28);
+    Wire.beginTransmission(0x48);
     Wire.write(0x12); Wire.write(0x03);
     uint8_t e3 = Wire.endTransmission();
     disableLMP(en_pin);
